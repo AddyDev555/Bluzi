@@ -13,14 +13,16 @@ export default function RootLayout() {
   });
 
   if (!loaded) {
-    // Async font loading only occurs in development.
     return null;
   }
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack initialRouteName="(login)" screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="(login)" options={{ headerShown: false }} />
+        <Stack.Screen name="register/index" options={{ title: 'Register' }} />
+        <Stack.Screen name="home/index" options={{ title: 'Home' }} />
+        <Stack.Screen name="home/components/ChattingPage" options={{ title: 'Chatting' }} />
         <Stack.Screen name="+not-found" />
       </Stack>
       <StatusBar style="auto" />
